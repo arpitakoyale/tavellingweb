@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TripPlanner Flights</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f6fb;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#0071ff;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:#0071ff;
+}
+
+.nav-btn button{
+padding:8px 18px;
+border:none;
+background:#0071ff;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+
+/* HEADER */
+.header{
+background:linear-gradient(#4da3ff,#1e78ff);
+padding:40px;
+text-align:center;
+color:white;
+}
+
+/* SEARCH BOX */
+.search-box{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:8px;
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.search-box input{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.search-btn{
+background:#0071ff;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* POPULAR ROUTES */
+.routes{
+max-width:1100px;
+margin:40px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.route-card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.route-card:hover{
+transform:scale(1.03);
+}
+
+.route-card img{
+width:100%;
+height:150px;
+object-fit:cover;
+}
+
+.route-info{
+padding:15px;
+}
+
+.route-info h3{
+color:#333;
+margin-bottom:5px;
+}
+
+/* AIRLINE PARTNERS */
+.airline-partners{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  padding:10px 20px;
+  margin-bottom:40px;
+}
+
+.partner-card{
+  min-width:200px;
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  text-align:center;
+  flex-shrink:0;
+}
+
+.partner-card img{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+}
+
+.partner-card span{
+  display:block;
+  padding:10px 0;
+  font-weight:bold;
+  color:#333;
+}
+
+/* FLIGHTS */
+.flights{
+max-width:900px;
+margin:40px auto;
+}
+
+.flight-card{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.flight-info{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.price{
+font-weight:bold;
+color:#0071ff;
+}
+
+.book-btn{
+background:#0071ff;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.mega-links{
+padding:40px 10%;
+background:#f5f5f5;
+font-family:Arial;
+}
+
+.links-box{
+margin-bottom:25px;
+}
+
+.links-box h3{
+font-size:14px;
+font-weight:bold;
+margin-bottom:8px;
+}
+
+.links-box p{
+font-size:13px;
+color:#555;
+line-height:1.6;
+}
+
+.collection{
+padding:40px 8%;
+background:#f3f3f3;
+margin-bottom:40px;
+border-radius:10px;
+}
+
+.collection h2{
+margin-bottom:20px;
+font-size:28px;
+}
+
+.card-container{
+display:flex;
+gap:20px;
+overflow-x:auto;
+scroll-behavior:smooth;
+}
+
+.card{
+min-width:220px;
+height:260px;
+border-radius:12px;
+overflow:hidden;
+position:relative;
+flex-shrink:0;
+}
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+width:100%;
+padding:15px;
+background:linear-gradient(transparent,rgba(0,0,0,0.7));
+color:white;
+}
+
+.tag{
+background:white;
+color:black;
+font-size:12px;
+padding:4px 8px;
+border-radius:5px;
+margin-bottom:5px;
+display:inline-block;
+}
+.airlines{
+padding:40px 8%;
+background:#f5f5f5;
+border-radius:12px;
+margin-bottom:40px;
+}
+
+.airlines h2{
+margin-bottom:25px;
+}
+
+.airline-container{
+display:flex;
+gap:20px;
+}
+
+.airline-card{
+width:250px;
+height:120px;
+border-radius:15px;
+overflow:hidden;
+position:relative;
+}
+
+.airline-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.airline-card h3{
+position:absolute;
+bottom:10px;
+left:15px;
+color:white;
+}
+
+
+
+/* HOTEL SECTION */
+
+.hotels{
+display:flex;
+gap:30px;
+padding:40px 8%;
+background:#e8eef5;
+border-radius:12px;
+}
+
+.hotel-left{
+width:30%;
+}
+
+.hotel-container{
+display:flex;
+gap:20px;
+}
+
+.hotel-card{
+width:260px;
+height:170px;
+border-radius:15px;
+overflow:hidden;
+position:relative;
+}
+
+.hotel-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hotel-card h3{
+position:absolute;
+bottom:10px;
+left:15px;
+color:white;
+}
+
+.info-footer{
+padding:60px 10%;
+background:#f2f2f2;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:40px;
+}
+
+.info-box h2{
+font-size:22px;
+margin-bottom:15px;
+}
+
+.info-box p{
+color:#555;
+line-height:1.7;
+font-size:15px;
+}
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+</style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">TripPlanner</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="destination2.html">Destinations</a></li>
+<li><a href="flight.html">Flights</a></li>
+<li><a href="hotel.html">Hotels</a></li>
+<li><a href="offer.html">Offers</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="nav-btn">
+<button>Login</button>
+</div>
+
+</nav>
+
+
+<div class="header">
+<h1>Search Flights</h1>
+
+<div class="search-box">
+<input list="cities" id="from" placeholder="From City">
+<input list="cities" id="to" placeholder="To City">
+<input type="date">
+<input type="number" placeholder="Passengers">
+<button class="search-btn" onclick="searchFlights()">Search</button>
+</div>
+</div>
+
+<!-- POPULAR ROUTES -->
+<h2 style="text-align:center;margin-top:40px;">Popular Routes</h2>
+
+<div class="routes" id="popularRoutes">
+<div class="route-card" onclick="quickSearch('Delhi','Dubai')">
+<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c">
+<div class="route-info">
+<h3>Delhi → Dubai</h3>
+<p>Starting ₹15000</p>
+</div>
+</div>
+
+<div class="route-card" onclick="quickSearch('Mumbai','Singapore')">
+<img src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac">
+<div class="route-info">
+<h3>Mumbai → Singapore</h3>
+<p>Starting ₹18000</p>
+</div>
+</div>
+
+<div class="route-card" onclick="quickSearch('Delhi','Bali')">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+<div class="route-info">
+<h3>Delhi → Bali</h3>
+<p>Starting ₹20000</p>
+</div>
+</div>
+
+<div class="route-card" onclick="quickSearch('Delhi','London')">
+<img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad">
+<div class="route-info">
+<h3>Delhi → London</h3>
+<p>Starting ₹35000</p>
+</div>
+</div>
+</div>
+
+
+
+<datalist id="cities">
+<option value="Delhi">
+<option value="Mumbai">
+<option value="Goa">
+<option value="Bangalore">
+<option value="Chennai">
+<option value="Dubai">
+<option value="Bangkok">
+<option value="Singapore">
+<option value="Bali">
+<option value="London">
+<option value="Paris">
+<option value="Tokyo">
+<option value="Sydney">
+<option value="New York">
+<option value="Maldives">
+</datalist>
+
+<div class="flights" id="flightResults"></div>
+
+<script>
+const airlines = [
+"Air India",
+"IndiGo",
+"Vistara",
+"Emirates",
+"Qatar Airways",
+"Singapore Airlines"
+];
+
+const times = [
+"6:00 AM - 10:00 AM",
+"9:00 AM - 1:00 PM",
+"12:00 PM - 4:00 PM",
+"3:00 PM - 7:00 PM",
+"7:00 PM - 11:00 PM"
+];
+
+function quickSearch(from,to){
+    document.getElementById("from").value = from;
+    document.getElementById("to").value = to;
+    searchFlights();
+}
+
+function searchFlights(){
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+    let results = document.getElementById("flightResults");
+
+    results.innerHTML = "";
+
+    // Hide popular routes when searching
+    document.getElementById("popularRoutes").style.display = "none";
+
+    if(from === "" || to === ""){
+        results.innerHTML = "<p style='text-align:center'>Please select cities</p>";
+        // Show popular routes again if search is invalid
+        document.getElementById("popularRoutes").style.display = "grid";
+        return;
+    }
+
+    for(let i=0; i<4; i++){
+        let airline = airlines[Math.floor(Math.random() * airlines.length)];
+        let time = times[Math.floor(Math.random() * times.length)];
+        let price = Math.floor(Math.random() * 20000) + 5000;
+
+        results.innerHTML += `
+        <div class="flight-card">
+            <div class="flight-info">
+                ✈️
+                <div>
+                    <b>${airline}</b><br>
+                    ${from} → ${to}<br>
+                    ${time}
+                </div>
+            </div>
+            <div>
+                <div class="price">₹${price}</div>
+                <button class="book-btn">Book Now</button>
+            </div>
+        </div>
+        `;
+    }
+}
+</script>
+
+<section class="mega-links">
+
+<div class="links-box">
+<h3>TRIPPLANNER</h3>
+<p>
+About Us, Careers, Sustainability, Travel Partners, List your Hotel,
+Travel Agent Portal, Advertise with Us, Holiday Franchise
+</p>
+</div>
+
+<div class="links-box">
+<h3>QUICK LINKS</h3>
+<p>
+Delhi Flights, Mumbai Flights, Goa Flights, Hyderabad Flights,
+Hotels in Goa, Hotels in Manali, Hotels in Jaipur, Hotels in Ooty,
+Explore Goa, Explore Manali, Explore Shimla
+</p>
+</div>
+
+<div class="links-box">
+<h3>ABOUT THE SITE</h3>
+<p>
+Customer Support, Payment Security, Privacy Policy,
+Cookie Policy, User Agreement, Terms of Service,
+Report Security Issues
+</p>
+</div>
+
+<div class="links-box">
+<h3>IMPORTANT LINKS</h3>
+<p>
+Cheap Flights, Flight Status, Domestic Airlines,
+International Airlines, Honeymoon Destinations,
+Romantic Destinations, Popular Destinations
+</p>
+</div>
+
+<div class="links-box">
+<h3>CORPORATE TRAVEL</h3>
+<p>
+Business Travel, Corporate Hotel Booking,
+Corporate Flight Booking, Expense Management,
+GST on Hotel Rooms, GST on Flight Tickets
+</p>
+</div>
+
+<div class="links-box">
+<h3>PRODUCT OFFERING</h3>
+<p>
+Flights, Hotels, Visa Online, Homestays, Activities,
+International Holidays, Travel Insurance,
+Travel Blog, Gift Cards
+</p>
+</div>
+
+<div class="links-box">
+<h3>TOP HOTELS IN INDIA</h3>
+<p>
+Taj Palace Jaipur, Leela Palace Udaipur,
+JW Marriott Mumbai, Oberoi Delhi,
+Grand Hyatt Goa, Taj Lands End Mumbai
+</p>
+</div>
+
+</section>
+<section class="info-footer">
+
+<div class="info-box">
+<h2>Why TripPlanner?</h2>
+<p>
+Founded to make travel easy, TripPlanner helps users find the best
+destinations, affordable flights, and comfortable hotel stays.
+Our platform provides a seamless booking experience with exciting
+travel deals, reliable support, and easy trip planning tools.
+</p>
+</div>
+
+<div class="info-box">
+<h2>Booking Flights with TripPlanner</h2>
+<p>
+With TripPlanner you can search and compare flights from multiple
+airlines to find the best prices. Our platform offers easy booking,
+secure payment options, and instant confirmation to make your
+journey planning simple and stress-free.
+</p>
+</div>
+
+<div class="info-box">
+<h2>Domestic Flights with TripPlanner</h2>
+<p>
+TripPlanner offers affordable domestic flights across India with
+great deals and flexible booking options. Get instant updates,
+easy cancellations, and quick comparisons to choose the perfect
+flight for your trip.
+</p>
+</div>
+
+</section>
+
+<footer>
+    © 2026 TripPlanner | All Rights Reserved
+</footer>
+
+</body>
+</html> 

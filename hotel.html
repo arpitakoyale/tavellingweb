@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripPlanner Hotels</title>
+
+<style>
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#0071ff;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:#0071ff;
+}
+
+.nav-btn button{
+padding:8px 18px;
+border:none;
+background:#0071ff;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* SEARCH */
+.search-section{
+background:#1f2a44;
+padding:40px 0;
+display:flex;
+justify-content:center;
+}
+
+.search-bar{
+display:flex;
+gap:20px;
+padding:25px 30px;
+background:white;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+align-items:center;
+flex-wrap:wrap;
+}
+
+.search-bar select,
+.search-bar input{
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+width:150px;
+}
+
+.search-bar button{
+background:#0071ff;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* HOTELS */
+.hotel-container{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+margin-top:40px;
+}
+
+.hotel-card{
+display:flex;
+width:45%;
+background:white;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+}
+
+.hotel-card:hover{
+transform:scale(1.03);
+}
+
+.hotel-img{
+width:40%;
+}
+
+.hotel-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hotel-info{
+width:60%;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.location{
+color:#0071ff;
+}
+
+.price{
+color:red;
+font-weight:bold;
+}
+
+.book-btn{
+background:#0071ff;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">TripPlanner</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="destination2.html">Destinations</a></li>
+<li><a href="flight.html">Flights</a></li>
+<li><a href="hotel.html">Hotels</a></li>
+<li><a href="offer.html">Offers</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="nav-btn">
+<button>Login</button>
+</div>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-section">
+<div class="search-bar">
+
+<select id="city">
+<option value="">City</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+<option>Goa</option>
+<option>Jaipur</option>
+<option>Pune</option>
+<option>Manali</option>
+<option>Bangalore</option>
+<option>Udaipur</option>
+<option>Kerala</option>
+<option>Bali</option>
+</select>
+
+<select id="guests">
+<option value="">Guests</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select>
+
+<!-- FIXED BUDGET -->
+<select id="maxPrice">
+<option value="">Max ₹</option>
+<option value="5000">₹5000</option>
+<option value="7000">₹7000</option>
+<option value="10000">₹10000</option>
+<option value="15000">₹15000</option>
+</select>
+
+<input type="date">
+<input type="date">
+
+<button onclick="filterHotels()">Search</button>
+
+</div>
+</div>
+
+<!-- HOTELS -->
+<div class="hotel-container" id="hotelList"></div>
+
+<script>
+
+
+const hotels = [
+
+/* MUMBAI */
+{name:"Taj Hotel", city:"Mumbai", price:8000, img:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"},
+{name:"Sea View Residency", city:"Mumbai", price:6500, img:"https://images.unsplash.com/photo-1566073771259-6a8506099945"},
+{name:"City Palace Inn", city:"Mumbai", price:4500, img:"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b"},
+{name:"Grand Mumbai Stay", city:"Mumbai", price:9000, img:"https://images.unsplash.com/photo-1590490360182-c33d57733427"},
+
+/* GOA */
+{name:"Ocean Breeze", city:"Goa", price:6800, img:"https://images.unsplash.com/photo-1501117716987-c8e1ecb2105b"},
+{name:"Beach Paradise", city:"Goa", price:7200, img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"Sunset Villa", city:"Goa", price:5500, img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"Goa Luxury Stay", city:"Goa", price:8500, img:"https://images.unsplash.com/photo-1564501049412-61c2a3083791"},
+
+/* DELHI */
+{name:"Comfort Suites", city:"Delhi", price:2800, img:"https://images.unsplash.com/photo-1559599238-308793637427"},
+{name:"Metro Stay", city:"Delhi", price:3200, img:"https://images.unsplash.com/photo-1521783988139-893ce0c7f6b2"},
+{name:"Capital Residency", city:"Delhi", price:4000, img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511"},
+{name:"Delhi Palace", city:"Delhi", price:6000, img:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb"},
+
+/* JAIPUR */
+{name:"Royal Orchid", city:"Jaipur", price:5900, img:"https://images.unsplash.com/photo-1582719478181-2c3b6a7c6c7f"},
+{name:"Pink City Hotel", city:"Jaipur", price:3500, img:"https://images.unsplash.com/photo-1566073771259-6a8506099945"},
+{name:"Heritage Palace", city:"Jaipur", price:7000, img:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"},
+{name:"Jaipur Royal Stay", city:"Jaipur", price:8000, img:"https://images.unsplash.com/photo-1590490360182-c33d57733427"},
+
+/* PUNE */
+{name:"Budget Inn", city:"Pune", price:1500, img:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"},
+{name:"Urban Stay", city:"Pune", price:3000, img:"https://images.unsplash.com/photo-1521783988139-893ce0c7f6b2"},
+{name:"Comfort Living", city:"Pune", price:2500, img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511"},
+{name:"Pune Residency", city:"Pune", price:4000, img:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb"},
+
+/* MANALI */
+{name:"Hill View", city:"Manali", price:4200, img:"https://images.unsplash.com/photo-1501117716987-c8e1ecb2105b"},
+{name:"Snow Peak Resort", city:"Manali", price:5000, img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"Mountain Nest", city:"Manali", price:3800, img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"Manali Heights", city:"Manali", price:6200, img:"https://images.unsplash.com/photo-1564501049412-61c2a3083791"},
+
+/* BANGALORE */
+{name:"Urban Tech Stay", city:"Bangalore", price:4500, img:"https://images.unsplash.com/photo-1559599238-308793637427"},
+{name:"Silicon Valley Inn", city:"Bangalore", price:5200, img:"https://images.unsplash.com/photo-1521783988139-893ce0c7f6b2"},
+{name:"Green Park Hotel", city:"Bangalore", price:3800, img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511"},
+{name:"Bangalore Suites", city:"Bangalore", price:6000, img:"https://images.unsplash.com/photo-1542314831-068cd1dbfeeb"},
+
+/* UDAIPUR */
+{name:"Lake View Palace", city:"Udaipur", price:7500, img:"https://images.unsplash.com/photo-1566073771259-6a8506099945"},
+{name:"Royal Heritage Stay", city:"Udaipur", price:8200, img:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"},
+{name:"Udaipur Residency", city:"Udaipur", price:5000, img:"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b"},
+{name:"City Lake Inn", city:"Udaipur", price:4200, img:"https://images.unsplash.com/photo-1590490360182-c33d57733427"},
+
+/* KERALA */
+{name:"Backwater Resort", city:"Kerala", price:7000, img:"https://images.unsplash.com/photo-1501117716987-c8e1ecb2105b"},
+{name:"Coconut Grove Stay", city:"Kerala", price:6500, img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"Kerala Nature Inn", city:"Kerala", price:4800, img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"Green Leaf Resort", city:"Kerala", price:5500, img:"https://images.unsplash.com/photo-1564501049412-61c2a3083791"},
+
+/* BALI */
+{name:"Bali Beach Resort", city:"Bali", price:9000, img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+{name:"Island Paradise", city:"Bali", price:10500, img:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"},
+{name:"Sunset Bali Villa", city:"Bali", price:8500, img:"https://images.unsplash.com/photo-1564501049412-61c2a3083791"},
+{name:"Luxury Bali Stay", city:"Bali", price:12000, img:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"},
+];
+
+
+window.onload = function(){
+displayHotels(hotels);
+};
+
+function displayHotels(data){
+let container = document.getElementById("hotelList");
+container.innerHTML = "";
+
+data.forEach(hotel=>{
+container.innerHTML += `
+<div class="hotel-card">
+<div class="hotel-img">
+<img src="${hotel.img}">
+</div>
+<div class="hotel-info">
+<div>
+<h3>${hotel.name}</h3>
+<p class="location">${hotel.city}</p>
+</div>
+<div>
+<p class="price">₹${hotel.price}</p>
+<button class="book-btn" onclick="window.location.href='book.html'">Book</button>
+</div>
+</div>
+</div>
+`;
+});
+}
+
+function filterHotels(){
+let city = document.getElementById("city").value;
+let guests = document.getElementById("guests").value;
+let max = document.getElementById("maxPrice").value;
+
+if(city === "" || guests === ""){
+alert("Select city & guests");
+return;
+}
+
+let filtered = hotels.filter(h => {
+return h.city === city &&
+(max === "" || h.price <= max);
+});
+
+displayHotels(filtered);
+}
+
+</script>
+
+</body>
+</html>
